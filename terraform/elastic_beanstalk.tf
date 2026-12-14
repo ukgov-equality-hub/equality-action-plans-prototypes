@@ -380,6 +380,14 @@ resource "aws_elastic_beanstalk_environment" "main_app_elastic_beanstalk_environ
     value     = "production"
   }
 
+  // govuk-prototype-kit 13.20.8+ ships an npm-shrinkwrap.json that includes its dev tools (Cypress, Jest, etc).
+  // Stop Cypress downloading its large browser binary during "npm install" on the server.
+  setting {
+    namespace = "aws:elasticbeanstalk:application:environment"
+    name      = "CYPRESS_INSTALL_BINARY"
+    value     = "0"
+  }
+
   setting {
     namespace = "aws:elasticbeanstalk:application:environment"
     name      = "PASSWORD"
